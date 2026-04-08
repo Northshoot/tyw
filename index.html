@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYW - OC Gym Sales Route</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-500: #A98600;
+            --primary-400: #C8B15C;
+            --primary-300: #E0D3A3;
+            --primary-600: #896D00;
+            --primary-700: #7A6100;
+            --primary-800: #6C5600;
+            --primary-opacity-lighter: rgba(169, 134, 0, 0.08);
+            --primary-opacity-light: rgba(169, 134, 0, 0.16);
+            --primary-opacity-main: rgba(169, 134, 0, 0.24);
+            --primary-opacity-dark: rgba(169, 134, 0, 0.32);
+            --background: #000000;
+            --layer-1: #181818;
+            --layer-2: #2A2A2A;
+            --layer-3: #333333;
+            --on-background: #F5F5F5;
+            --on-surface-variant: #B5B5B5;
+            --gray-40: #666666;
+            --outline: #666666;
+            --outline-variant: #404040;
+            --success: #3BAA80;
+            --warning: #C47F35;
+            --info: #5889C0;
+            --error: #C94E5A;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--background);
+            color: var(--on-background);
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: var(--layer-1);
+            border: 1px solid var(--primary-800);
+            border-radius: 12px;
+            padding: 32px 24px;
+            margin-bottom: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-700), var(--primary-500), var(--primary-400), var(--primary-500), var(--primary-700));
+        }
+
+        .tyw-badge {
+            display: inline-block;
+            font-size: 0.7em;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary-500);
+            opacity: 0.85;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--on-background);
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.95em;
+            color: var(--on-surface-variant);
+        }
+
+        /* Route Summary */
+        .route-summary {
+            background: var(--layer-1);
+            border: 1px solid var(--outline-variant);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .route-summary h2 {
+            color: var(--primary-400);
+            margin-bottom: 16px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .route-summary p {
+            color: var(--on-surface-variant);
+            line-height: 1.7;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .route-summary strong {
+            color: var(--on-background);
+        }
+
+        .maps-button {
+            display: inline-block;
+            background: var(--primary-500);
+            color: #000000;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-top: 16px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(169, 134, 0, 0.3);
+        }
+
+        .maps-button:hover {
+            background: var(--primary-400);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(169, 134, 0, 0.4);
+        }
+
+        /* Stop Cards */
+        .stops-list {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stop-card {
+            background: var(--layer-1);
+            border: 1px solid var(--outline-variant);
+            border-left: 4px solid var(--primary-500);
+            border-radius: 12px;
+            padding: 20px 24px;
+            transition: all 0.2s ease;
+        }
+
+        .stop-card:hover {
+            border-left-color: var(--primary-400);
+            background: var(--layer-2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .stop-card.start-point {
+            border-left-color: var(--warning);
+        }
+        .stop-card.start-point:hover {
+            border-left-color: var(--warning);
+        }
+
+        .stop-card.end-point {
+            border-left-color: var(--success);
+        }
+        .stop-card.end-point:hover {
+            border-left-color: var(--success);
+        }
+
+        .stop-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stop-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-opacity-main);
+            color: var(--primary-400);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1em;
+            margin-right: 14px;
+            flex-shrink: 0;
+            border: 1px solid var(--primary-800);
+        }
+
+        .start-point .stop-number {
+            background: rgba(196, 127, 53, 0.24);
+            color: var(--warning);
+            border-color: rgba(196, 127, 53, 0.4);
+        }
+
+        .end-point .stop-number {
+            background: rgba(59, 170, 128, 0.24);
+            color: var(--success);
+            border-color: rgba(59, 170, 128, 0.4);
+        }
+
+        .stop-name {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: var(--on-background);
+        }
+
+        .stop-details {
+            margin-left: 54px;
+            color: var(--on-surface-variant);
+            line-height: 1.7;
+            font-size: 0.9em;
+        }
+
+        .stop-details p {
+            margin-bottom: 6px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--gray-40);
+            display: inline-block;
+            min-width: 70px;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            letter-spacing: 0.3px;
+        }
+
+        .drive-time {
+            background: var(--primary-opacity-lighter);
+            border-left: 3px solid var(--primary-600);
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            color: var(--primary-300);
+            font-weight: 500;
+            font-size: 0.85em;
+        }
+
+        .contact-info {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--outline-variant);
+        }
+
+        .contact-link {
+            color: var(--primary-400);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .contact-link:hover {
+            color: var(--primary-300);
+            text-decoration: underline;
+        }
+
+        .maps-link {
+            display: inline-block;
+            background: var(--layer-3);
+            color: var(--primary-400);
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85em;
+            font-weight: 500;
+            margin-top: 8px;
+            border: 1px solid var(--outline-variant);
+            transition: all 0.2s ease;
+        }
+
+        .maps-link:hover {
+            background: var(--primary-opacity-light);
+            border-color: var(--primary-700);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: var(--gray-40);
+            font-size: 0.8em;
+            margin-top: 32px;
+            padding: 20px;
+            border-top: 1px solid var(--outline-variant);
+        }
+
+        footer .tyw-footer {
+            color: var(--primary-600);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.75em;
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+            .stop-details {
+                margin-left: 0;
+                margin-top: 8px;
+            }
+            .stop-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .stop-number {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="tyw-badge">TrainYourWay</div>
+            <h1>OC Gym Sales Route</h1>
+            <p>Optimized Door-to-Door Visit Plan - April 8, 2026</p>
+        </header>
+
+        <div class="route-summary">
+            <h2>Route Overview</h2>
+            <p><strong>Total Drive Time:</strong> Approximately 50 to 60 minutes between stops (not including time at each gym)</p>
+            <p><strong>Strategy:</strong> Start in Irvine, hit Custom Bodies nearby, then sweep through the Airway Ave corridor in Costa Mesa (3 stops back to back), finish with nearby Costa Mesa locations, and end in Newport Beach.</p>
+            <p><strong>Starting Point:</strong> Starbucks, 2961 Michelson Dr, Irvine, CA 92612</p>
+            <a href="https://www.google.com/maps/dir/2961+Michelson+Dr+Irvine+CA+92612/14522+Myford+Rd+Irvine+CA+92606/3188+Airway+Ave+Ste+H+Costa+Mesa+CA+92626/2950+Airway+Ave+Ste+A5+Costa+Mesa+CA+92626/2925+Airway+Ave+Costa+Mesa+CA+92626/1633+Monrovia+Ave+Costa+Mesa+CA+92627/140+E+17th+St+Ste+B+Costa+Mesa+CA+92627/850+W+18th+St+Ste+B+Costa+Mesa+CA+92627/1367+Avocado+Ave+Newport+Beach+CA+92660" target="_blank" class="maps-button">Open Full Route in Google Maps</a>
+        </div>
+
+        <div class="stops-list">
+            <div class="stop-card start-point">
+                <div class="stop-header">
+                    <span class="stop-number">S</span>
+                    <div class="stop-name">START: Starbucks</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 2961 Michelson Dr, Irvine, CA 92612</p>
+                </div>
+            </div>
+
+            <div class="stop-card">
+                <div class="stop-header">
+                    <span class="stop-number">1</span>
+                    <div class="stop-name">Custom Bodies Fitness</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 14522 Myford Rd, Irvine, CA 92606</p>
+                    <div class="drive-time">Drive from start: 8-10 min</div>
+                    <div class="contact-info">
+                        <p><span class="detail-label">Phone</span> <a href="tel:9493373068" class="contact-link">(949) 337-3068</a></p>
+                        <p><span class="detail-label">Email</span> <a href="mailto:dave@custombodiesfitness.com" class="contact-link">dave@custombodiesfitness.com</a></p>
+                        <p><span class="detail-label">Owner</span> Dave Mugavero</p>
+                        <a href="https://www.google.com/maps/dir//14522+Myford+Rd+Irvine+CA+92606" target="_blank" class="maps-link">View on Maps</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stop-card">
+                <div class="stop-header">
+                    <span class="stop-number">2</span>
+                    <div class="stop-name">The 12 Training & Wellness (Airway)</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 3188 Airway Ave Ste H, Costa Mesa, CA 92626</p>
+                    <div class="drive-time">Drive from Stop 1: 10-12 min</div>
+                    <div class="contact-info">
+                        <p><span class="detail-label">Phone</span> <a href="tel:9492009499" class="contact-link">(949) 200-9499</a></p>
+                        <p><span class="detail-label">Email</span> <a href="mailto:CostaMesa@the12.com" class="contact-link">CostaMesa@the12.com</a></p>
+                        <p><span class="detail-label">Owner</span> Josh Boyd</p>
+                        <a href="https://www.google.com/maps/dir//3188+Airway+Ave+Ste+H+Costa+Mesa+CA+92626" target="_blank" class="maps-link">View on Maps</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stop-card">
+                <div class="stop-header">
+                    <span class="stop-number">3</span>
+                    <div class="stop-name">Elev8 Performance</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 2950 Airway Ave Ste A5, Costa Mesa, CA 92626</p>
+                    <div class="drive-time">Drive from Stop 2: 2-3 min (same street)</div>
+                    <div class="contact-info">
+                        <p><span class="detail-label">Phone</span> <a href="tel:9492056630" class="contact-link">(949) 205-6630</a></p>
+                        <p><span class="detail-label">Owner</span> Katrina Garcia</p>
+                        <a href="https://www.google.com/maps/dir//2950+Airway+Ave+Ste+A5+Costa+Mesa+CA+92626" target="_blank" class="maps-link">View on Maps</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stop-card">
+                <div class="stop-header">
+                    <span class="stop-number">4</span>
+                    <div class="stop-name">Shamba Vibe (Main)</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 2925 Airway Ave, Costa Mesa, CA 92626</p>
+                    <div class="drive-time">Drive from Stop 3: 1-2 min (same street)</div>
+                    <div class="contact-info">
+                        <p><span class="detail-label">Phone</span> <a href="tel:9492726196" class="contact-link">(949) 272-6196</a></p>
+                        <p><span class="detail-label">Email</span> <a href="mailto:info@shambaway.com" class="contact-link">info@shambaway.com</a></p>
+                        <p><span class="detail-label">Owner</span> Jake Shaw</p>
+                        <a href="https://www.google.com/maps/dir//2925+Airway+Ave+Costa+Mesa+CA+92626" target="_blank" class="maps-link">View on Maps</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stop-card">
+                <div class="stop-header">
+                    <span class="stop-number">5</span>
+                    <div class="stop-name">Shamba Vibe (Shamba Way)</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 1633 Monrovia Ave, Costa Mesa, CA 92627</p>
+                    <div class="drive-time">Drive from Stop 4: 5-7 min</div>
+                    <div class="contact-info">
+                        <p><span class="detail-label">Phone</span> <a href="tel:9492726196" class="contact-link">(949) 272-6196</a></p>
+                        <p><span class="detail-label">Email</span> <a href="mailto:info@shambaway.com" class="contact-link">info@shambaway.com</a></p>
+                        <p><span class="detail-label">Owner</span> Jake Shaw</p>
+                        <a href="https://www.google.com/maps/dir//1633+Monrovia+Ave+Costa+Mesa+CA+92627" target="_blank" class="maps-link">View on Maps</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stop-card">
+                <div class="stop-header">
+                    <span class="stop-number">6</span>
+                    <div class="stop-name">The 12 Training & Wellness (Newport Mesa)</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 140 E 17th St Ste B, Costa Mesa, CA 92627</p>
+                    <div class="drive-time">Drive from Stop 5: 5-6 min</div>
+                    <div class="contact-info">
+                        <p><span class="detail-label">Phone</span> <a href="tel:9492009499" class="contact-link">(949) 200-9499</a></p>
+                        <p><span class="detail-label">Email</span> <a href="mailto:CostaMesa@the12.com" class="contact-link">CostaMesa@the12.com</a></p>
+                        <p><span class="detail-label">Owner</span> Josh Boyd</p>
+                        <a href="https://www.google.com/maps/dir//140+E+17th+St+Ste+B+Costa+Mesa+CA+92627" target="_blank" class="maps-link">View on Maps</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stop-card">
+                <div class="stop-header">
+                    <span class="stop-number">7</span>
+                    <div class="stop-name">Society OC</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 850 W 18th St Ste B, Costa Mesa, CA 92627</p>
+                    <div class="drive-time">Drive from Stop 6: 2-3 min (very close)</div>
+                    <div class="contact-info">
+                        <p><span class="detail-label">Phone</span> <a href="tel:9492876741" class="contact-link">(949) 287-6741</a></p>
+                        <p><span class="detail-label">Owner</span> Khi Evans & Liz Martin</p>
+                        <a href="https://www.google.com/maps/dir//850+W+18th+St+Ste+B+Costa+Mesa+CA+92627" target="_blank" class="maps-link">View on Maps</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stop-card end-point">
+                <div class="stop-header">
+                    <span class="stop-number">8</span>
+                    <div class="stop-name">Newport Beach Athletic Club</div>
+                </div>
+                <div class="stop-details">
+                    <p><span class="detail-label">Address</span> 1367 Avocado Ave, Newport Beach, CA 92660</p>
+                    <div class="drive-time">Drive from Stop 7: 8-10 min</div>
+                    <div class="contact-info">
+                        <p><span class="detail-label">Phone</span> <a href="tel:9496448910" class="contact-link">(949) 644-8910</a></p>
+                        <p><span class="detail-label">Email</span> <a href="mailto:info@nbac.us" class="contact-link">info@nbac.us</a></p>
+                        <p><span class="detail-label">Owner</span> Tom Bazacas</p>
+                        <a href="https://www.google.com/maps/dir//1367+Avocado+Ave+Newport+Beach+CA+92660" target="_blank" class="maps-link">View on Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Estimated total drive time: 50-60 minutes between stops (excludes time at each gym)</p>
+            <div class="tyw-footer">TrainYourWay - OC Gym Outreach</div>
+        </footer>
+    </div>
+</body>
+</html>
